@@ -12,7 +12,6 @@ from fastapi import (
 	Query,
 	UploadFile,
 )
-from av.error import FFmpegError
 from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
@@ -76,6 +75,8 @@ async def transcribe_voice(
 	audio: UploadFile = File(...),
 	patient: Patient = Depends(get_current_patient),
 ):
+	from av.error import FFmpegError
+
 	content_type = (audio.content_type or "").split(";", 1)[0].strip().lower()
 	if content_type not in ALLOWED_AUDIO_TYPES:
 		raise HTTPException(status_code=415, detail="Unsupported audio format")

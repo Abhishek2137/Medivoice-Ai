@@ -1,7 +1,7 @@
 # MediVoice Voice RAG Healthcare Appointment System
 
 MediVoice is a voice-first appointment assistant built with FastAPI, SQLAlchemy,
-PostgreSQL, ChromaDB, Groq, Faster Whisper, and React. Appointment requests are
+PostgreSQL, ChromaDB, Groq, Gemini, and React. Appointment requests are
 saved separately from confirmed appointments and require a decision by the
 assigned doctor.
 
@@ -181,10 +181,9 @@ instead of confirmed appointments.
 | `SMTP_PASSWORD` | SMTP account password |
 | `SMTP_FROM` | Sender address |
 | `GROQ_API_KEY` | Optional Groq extraction key; demo extraction is used when unset |
-| `WHISPER_MODEL` | Faster Whisper model (default `base`) |
-| `WHISPER_DEVICE` | Whisper device (default `cpu`) |
-| `WHISPER_COMPUTE_TYPE` | Whisper compute type (default `int8`) |
-| `WHISPER_LANGUAGE` | Whisper language (default `en`) |
+| `GEMINI_API_KEY` | Gemini API key used for audio transcription |
+| `GEMINI_TRANSCRIPTION_MODEL` | Gemini transcription model (default `gemini-2.5-flash`) |
+| `GEMINI_TRANSCRIPTION_LANGUAGE` | Transcript language (default `English`) |
 | `VITE_API_URL` | API URL compiled into the frontend |
 
 Never commit `.env`, database credentials, SMTP credentials, or real signing

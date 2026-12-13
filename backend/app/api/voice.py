@@ -26,6 +26,7 @@ from ..services.conversation_service import (
 	get_conversation_manager,
 	reset_conversation,
 )
+from ..services.appointment_service import search_availability_by_specialization
 from .appointment_requests import _schedule_pending_notifications
 
 router = APIRouter(prefix="/voice", tags=["voice"])

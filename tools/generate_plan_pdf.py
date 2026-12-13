@@ -87,7 +87,7 @@ def build_pdf():
         ["Frontend", "React + Vite", "Patient voice UI and doctor dashboard"],
         ["Backend", "FastAPI + Uvicorn", "API endpoints and orchestration"],
         ["Database", "PostgreSQL + SQLAlchemy", "Patients, doctors, slots, bookings"],
-        ["Speech-to-text", "Whisper local", "Convert uploaded audio to text"],
+        ["Speech-to-text", "Gemini API", "Convert uploaded audio to text"],
         ["LLM", "Ollama local or a free-tier provider", "Intent and structured field extraction"],
         ["Vector database", "ChromaDB local", "Doctor, hospital, FAQ retrieval"],
         ["Embeddings", "Sentence Transformers", "Local semantic search embeddings"],
@@ -108,10 +108,10 @@ def build_pdf():
         ("LEFTPADDING", (0, 0), (-1, -1), 6), ("RIGHTPADDING", (0, 0), (-1, -1), 6),
         ("TOPPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
     ]))
-    story += [table, paragraph("Start with the smallest useful set: React, FastAPI, PostgreSQL, Whisper, one LLM, ChromaDB, and Sentence Transformers. Add agent frameworks only when the workflow needs them.", styles["Note"])]
+    story += [table, paragraph("Start with the smallest useful set: React, FastAPI, PostgreSQL, Gemini API, one LLM, ChromaDB, and Sentence Transformers. Add agent frameworks only when the workflow needs them.", styles["Note"])]
 
     story += [Paragraph("3. Architecture", styles["Section"])]
-    story += [Preformatted("PATIENT\n   | Voice\n   v\nReact voice recorder\n   | POST /voice/transcribe\n   v\nWhisper speech-to-text\n   | transcript\n   v\nLLM extraction + missing-field logic\n   | structured JSON\n   +----------------------+\n   |                      |\n   v                      v\nChromaDB RAG          PostgreSQL\nDoctor/hospital       Exact slots and bookings\nprofiles and FAQs     Availability source of truth\n   +----------------------+\n              v\n       Appointment tools\n              |\n              v\n Confirmation + doctor summary\n", styles["PlanCode"])]
+    story += [Preformatted("PATIENT\n   | Voice\n   v\nReact voice recorder\n   | POST /voice/transcribe\n   v\nGemini speech-to-text\n   | transcript\n   v\nLLM extraction + missing-field logic\n   | structured JSON\n   +----------------------+\n   |                      |\n   v                      v\nChromaDB RAG          PostgreSQL\nDoctor/hospital       Exact slots and bookings\nprofiles and FAQs     Availability source of truth\n   +----------------------+\n              v\n       Appointment tools\n              |\n              v\n Confirmation + doctor summary\n", styles["PlanCode"])]
     story += [paragraph("Use RAG to answer who or what is relevant. Use PostgreSQL to decide what is actually available and to perform transactional booking. Never let the vector database be the source of truth for appointment slots.", styles["Note"])]
 
     story += [Paragraph("4. VS Code Project Structure", styles["Section"])]
@@ -123,7 +123,7 @@ def build_pdf():
         ("Phase 2: Database first", "Create patients, doctors, doctor_availability, appointments, medical_context, and conversations. Seed fake doctors and schedules. PostgreSQL remains the booking source of truth."),
         ("Phase 3: Normal appointment APIs", "Implement GET /doctors, GET /doctors/{id}, GET /doctors/{id}/availability, POST /appointments, GET /appointments/{id}, DELETE /appointments/{id}, and availability checks. Test these before adding AI."),
         ("Phase 4: React patient and doctor views", "Build doctor browsing, slot selection, booking confirmation, appointment history, and the dashboard. Connect with fetch or Axios and show loading, empty, error, and success states."),
-        ("Phase 5: Speech", "Record audio in the browser, upload it to POST /voice/transcribe, run Whisper locally, and return only the transcript. Test upload and transcription independently."),
+        ("Phase 5: Speech", "Record audio in the browser, upload it to POST /voice/transcribe, transcribe it with the Gemini API, and return only the transcript. Test upload and transcription independently."),
         ("Phase 6: Structured extraction", "Send transcript plus current date and timezone to the LLM. Require JSON matching a Pydantic model. Missing values must be null; the model must not invent details or diagnoses."),
         ("Phase 7: Conversation filling", "Persist session state. Detect required missing fields, ask one focused question, merge the answer into the schema, and repeat until the appointment request is complete."),
         ("Phase 8: RAG", "Ingest doctor profiles, hospitals, departments, FAQs, fees, languages, and policies into ChromaDB using local embeddings. Retrieve relevant doctors and information, then check exact slots in SQL."),
@@ -195,7 +195,7 @@ def build_pdf():
         ["1", "1-2", "Project setup, PostgreSQL schema, fake doctors and availability"],
         ["1", "3-4", "Appointment APIs and React patient/doctor screens"],
         ["1", "5-7", "Frontend integration, booking flow, error states, tests"],
-        ["2", "8-9", "Whisper upload and browser recording"],
+        ["2", "8-9", "Gemini upload and browser recording"],
         ["2", "10-12", "LLM extraction, Pydantic validation, missing-field engine"],
         ["2", "13-14", "Appointment tools and complete voice booking"],
         ["3", "15-18", "RAG documents, embeddings, ChromaDB, retrieval"],
